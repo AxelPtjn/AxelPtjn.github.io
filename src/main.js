@@ -131,10 +131,15 @@ const translations = {
     "exp-desc-rt2": "Création de pages web optimisées SEO pour les véhicules, et amélioration continue du site.",
     "proj-title": "Projets",
     "edu-title": "Éducation",
+    "tech-title": "Stack & Outils",
     "contact-title": "On travaille ensemble ?",
     "internship-title-rt1": "Stage Marketing Digital",
     "internship-title-rt2": "Stage Data / IA",
     "exp-date-epitech": "Depuis Spetembre 2022",
+    "exp-title-sport": "Bénévole, Association sportive d'Epitech",
+    "exp-descr-sport": "Organisations d'évènements divers et d'entrainements de basket.",
+    "exp-title-epitech": "Ambassadeur Epitech",
+    "exp-desc-epitech": "Promotion de l'école sur des salons et lors de journées portes ouvertes.",
   },
   en: {
     "nav-home": "Home",
@@ -157,10 +162,15 @@ const translations = {
     "exp-desc-rt2": "Creation of SEO-optimized web pages for vehicles and continuous website improvement.",
     "proj-title": "Projects",
     "edu-title": "Education",
+    "tech-title": "Stack & Tools",
     "contact-title": "Let's work together!",
     "internship-title-rt1": "Digital Marketing Internship",
     "internship-title-rt2": "Data / AI Internship",
     "exp-date-epitech": "Since September 2022",
+    "exp-title-sport": "Volunteer, Epitech Sports Association",
+    "exp-descr-sport": "Organization of various events and basketball training sessions.",
+    "exp-title-epitech": "Epitech Ambassador",
+    "exp-desc-epitech": "Promotion of the school at fairs and during open house events.",
   }
 };
 
