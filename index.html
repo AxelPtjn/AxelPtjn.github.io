@@ -5,337 +5,410 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="/icone.png" type="image/x-icon">
   <title>Mon Portfolio | Axel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-900 text-slate-100">
-  <div class="fixed top-6 right-6 z-[60]">
-    <button id="lang-switch" class="flex items-center gap-2 px-4 py-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full hover:bg-white/10 transition-all cursor-pointer shadow-lg">
-      <span class="iconify text-xl text-blue-400" data-icon="lucide:languages"></span>
-      <span id="lang-text" class="text-sm font-bold uppercase text-slate-200">FR</span>
+<body class="bg-[#0b1120] text-slate-100">
+  <!-- Barre de progression du scroll -->
+  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 z-[70]"></div>
+
+  <!-- Sélecteur de langue -->
+  <div class="fixed top-5 right-5 z-[60]">
+    <button id="lang-switch" aria-label="Changer de langue" class="flex items-center gap-2 px-4 py-2 bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-full hover:bg-white/10 hover:border-white/25 transition-all duration-300 cursor-pointer shadow-lg shadow-black/30">
+      <span class="iconify text-lg text-blue-400" data-icon="lucide:languages"></span>
+      <span id="lang-text" class="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 transition-opacity duration-200">FR</span>
     </button>
   </div>
 
   <div id="app">
-      <nav class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-full flex gap-2 items-center">
-        <a href="#home" class="px-5 py-2 text-sm font-medium rounded-full transition-all duration-300" data-i18n="nav-home">Accueil</a>
-        <a href="#experience" class="px-5 py-2 text-sm font-medium rounded-full transition-all duration-300" data-i18n="nav-experience">Expériences</a>
-        <a href="#projects" class="px-5 py-2 text-sm font-medium rounded-full transition-all duration-300" data-i18n="nav-projects">Projets</a>
-        <a href="#education" class="px-5 py-2 text-sm font-medium rounded-full transition-all duration-300" data-i18n="nav-education">Education</a>
-        <a href="#tech" class="px-5 py-2 text-sm font-medium rounded-full transition-all duration-300" data-i18n="nav-tech">Technos</a>
-        <a href="#contact" class="px-5 py-2 text-sm font-medium rounded-full transition-all duration-300" data-i18n="nav-contact">Contact</a>
-      </nav>
+    <!-- Navigation flottante avec pilule glissante -->
+    <nav id="main-nav" class="fixed bottom-5 md:bottom-auto md:top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900/65 backdrop-blur-2xl border border-white/10 p-1.5 rounded-full flex gap-0.5 sm:gap-1 items-center max-w-[94vw] overflow-x-auto no-scrollbar">
+      <div id="nav-pill" class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-white/15 border border-white/20 shadow-[0_0_20px_rgba(59,130,246,0.2)] pointer-events-none opacity-0"></div>
+      <a href="#home" class="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white rounded-full whitespace-nowrap" data-i18n="nav-home">Accueil</a>
+      <a href="#experience" class="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white rounded-full whitespace-nowrap" data-i18n="nav-experience">Expériences</a>
+      <a href="#projects" class="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white rounded-full whitespace-nowrap" data-i18n="nav-projects">Projets</a>
+      <a href="#education" class="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white rounded-full whitespace-nowrap" data-i18n="nav-education">Education</a>
+      <a href="#tech" class="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white rounded-full whitespace-nowrap" data-i18n="nav-tech">Technos</a>
+      <a href="#contact" class="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white rounded-full whitespace-nowrap" data-i18n="nav-contact">Contact</a>
+    </nav>
 
-    <section id="home" data-color="#172554" class="min-h-screen flex flex-col justify-center items-center px-4 relative overflow-hidden">
-      <div data-aos="fade-down" data-aos-delay="500" class="mb-6 px-4 py-1 border border-blue-500/30 bg-blue-500/10 rounded-full text-blue-400 text-xs font-mono" data-i18n="hero-location">
+    <!-- Hero -->
+    <section id="home" data-color="#0d1730" class="min-h-screen flex flex-col justify-center items-center px-4 relative overflow-hidden">
+      <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+      <div class="absolute top-1/2 left-1/2 w-[560px] h-[560px] bg-blue-600/15 blur-[140px] rounded-full pointer-events-none animate-float-slow"></div>
+      <div class="absolute top-1/3 left-1/3 w-[340px] h-[340px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+      <div class="reveal inline-flex items-center gap-2 mb-8 px-4 py-1.5 border border-blue-400/25 bg-blue-500/10 backdrop-blur-md rounded-full text-blue-300 text-xs font-mono tracking-wide z-10" style="--reveal-delay: 80ms" data-i18n="hero-location">
         📍 Actuellement à Montréal, Canada
       </div>
 
-      <div data-aos="zoom-out" data-aos-duration="1500" class="text-center z-10">
-        <img src="/axel.png" class="w-32 h-32 rounded-full border-4 border-blue-500 mb-8 mx-auto object-cover shadow-[0_0_30px_rgba(59,130,246,0.5)]" alt="Axel">
-        <!-- <h1 class="text-6xl md:text-4xl font-black tracking-tighter mb-6"> -->
-        <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-6">
-          Axel<span class="text-blue-500 italic font-light text-5xl md:text-7xl">PETITJEAN</span>
+      <div class="reveal text-center z-10 max-w-4xl mx-auto" style="--reveal-delay: 160ms">
+        <div class="relative inline-block mb-8 group">
+          <img src="/axel.png" class="w-32 h-32 md:w-36 md:h-36 rounded-full border-2 border-blue-400/70 mx-auto object-cover avatar-glow transition-transform duration-500 ease-out group-hover:scale-105" alt="Axel">
+        </div>
+
+        <h1 class="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tight mb-6 leading-none">
+          Axel<span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent italic font-light text-4xl sm:text-5xl md:text-7xl ml-1">PETITJEAN</span>
         </h1>
+
         <div class="space-y-4">
-          <p class="text-xl md:text-2xl text-slate-200 font-medium max-w-2xl mx-auto leading-relaxed">
-            <span data-i18n="hero-subtitle">Étudiant en 4ème année à </span><span class="text-blue-400" data-i18n="hero-subtitle2">Epitech Lyon</span><span data-i18n="hero-subtitle3">, spécialisation Business Management à </span><span class="text-red-500" data-i18n="hero-subtitle4">McGill Montréal</span>.
+          <p class="text-lg sm:text-xl md:text-2xl text-slate-200 font-medium max-w-2xl mx-auto leading-relaxed">
+            <span data-i18n="hero-subtitle">Étudiant en 4ème année à </span><span class="text-blue-400 font-semibold" data-i18n="hero-subtitle2">Epitech Lyon</span><span data-i18n="hero-subtitle3">, spécialisation Business Management à </span><span class="text-rose-400 font-semibold" data-i18n="hero-subtitle4">McGill Montréal</span>.
           </p>
-          <p class="text-lg text-slate-400 max-w-xl mx-auto leading-relaxed italic">
-            Passionné par le <span class="text-slate-200">code</span>, 
-            l'<span class="text-slate-200">IA</span> et l'analyse de <span class="text-slate-200">données</span>.
+          <p class="text-base sm:text-lg text-slate-400 max-w-xl mx-auto leading-relaxed italic" data-i18n="hero-description">
+            Passionné par le code, l'IA et l'analyse de données.
           </p>
         </div>
-        <div class="mt-12" data-aos="fade-up" data-aos-delay="800">
-          <a href="#experience" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-full font-bold transition-all shadow-lg hover:shadow-blue-500/40" data-i18n="hero-btn">
-             Découvrir mon profil
+
+        <div class="mt-12">
+          <a href="#experience" class="group inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 shadow-lg shadow-blue-600/25 hover:shadow-blue-500/40 hover:-translate-y-0.5">
+            <span data-i18n="hero-btn">Découvrir mon profil</span>
+            <span class="iconify text-lg transition-transform duration-300 group-hover:translate-y-0.5" data-icon="lucide:arrow-down"></span>
           </a>
         </div>
       </div>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full -z-0"></div>
+
+      <!-- Indicateur de scroll discret -->
+      <div class="absolute bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 opacity-40 hidden sm:flex flex-col items-center gap-2 pointer-events-none">
+        <div class="w-5 h-8 rounded-full border border-slate-400/50 flex justify-center pt-1.5">
+          <div class="w-1 h-2 bg-slate-300 rounded-full animate-bounce"></div>
+        </div>
+      </div>
     </section>
 
-    <section id="experience" data-color="#1e1b4b" class="py-32 px-6 max-w-5xl mx-auto">
-      <h2 class="text-4xl font-bold mb-16" data-aos="fade-right" data-i18n="exp-title">Expériences</h2>
-      <div class="grid gap-8"> 
-        <div data-aos="fade-up" class="group p-8 rounded-3xl bg-slate-800/50 border border-slate-700 hover:border-blue-500/50 transition-all duration-500">
-          <div class="flex justify-between items-start mb-4">
-            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition" data-i18n="internship-title-rt2">Stage Data / IA</h3>
-            <span class="text-sm font-mono text-slate-500" data-i18n="exp-date-rt1">Mars - Juillet 2025</span>
+    <!-- Expériences -->
+    <section id="experience" data-color="#141838" class="py-28 md:py-36 px-6 max-w-5xl mx-auto">
+      <div class="reveal reveal-left mb-14">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="h-px w-8 bg-blue-500"></span>
+          <span class="text-xs font-mono uppercase tracking-widest text-blue-400">Parcours</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight" data-i18n="exp-title">Expériences</h2>
+      </div>
+
+      <div class="grid gap-6">
+        <div class="reveal glass-card group p-7 md:p-8 rounded-3xl" style="--reveal-delay: 60ms">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
+            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors duration-300" data-i18n="internship-title-rt2">Stage Data / IA</h3>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 self-start" data-i18n="exp-date-rt1">Mars - Juillet 2025</span>
           </div>
-          <a href="https://www.renault-trucks.fr/" target="_blank" 
-            class="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-xl bg-slate-400/5 border border-slate-700/50 text-slate-400 hover:bg-blue-500/10 hover:border-blue-500/50 hover:text-blue-400 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 
-                transition-all duration-300 group/company cursor-pointer">
+          <a href="https://www.renault-trucks.fr/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 mb-4 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:bg-blue-500/15 hover:border-blue-400/40 hover:text-blue-300 transition-all duration-300 group/company cursor-pointer">
             <span class="iconify text-xl" data-icon="cbi:renault"></span>
-            <p class="text-sm italic font-medium">Renault Trucks</p>
-            <span class="iconify text-xs opacity-0 group-hover/company:opacity-100 transition-opacity" data-icon="lucide:external-link"></span>
+            <p class="text-sm font-medium">Renault Trucks</p>
+            <span class="iconify text-xs opacity-50 group-hover/company:opacity-100 group-hover/company:translate-x-0.5 group-hover/company:-translate-y-0.5 transition-all" data-icon="lucide:external-link"></span>
           </a>
-          <p class="text-slate-300" data-i18n="exp-desc-rt1">Recherche du client unique dans les base de données, à partir de critères business, et création d'un script pour automatiser le processus.</p>
+          <p class="text-slate-300 leading-relaxed" data-i18n="exp-desc-rt1">Recherche du client unique dans les base de données, à partir de critères business, et création d'un script pour automatiser le processus.</p>
           <div class="flex flex-wrap gap-2 mt-6">
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 hover:scale-110 hover:bg-blue-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20">Python</span>
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 hover:scale-110 hover:bg-cyan-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/20">SQL</span>
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-orange-500/10 text-orange-300 border border-indigo-500/20 hover:scale-110 hover:bg-orange-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/20">Automatisation</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 hover:bg-blue-500/20 transition-colors duration-300">Python</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 hover:bg-cyan-500/20 transition-colors duration-300">SQL</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-orange-500/10 text-orange-300 border border-orange-500/20 hover:bg-orange-500/20 transition-colors duration-300">Automatisation</span>
           </div>
         </div>
-        <div data-aos="fade-up" class="group p-8 rounded-3xl bg-slate-800/50 border border-slate-700 hover:border-blue-500/50 transition-all duration-500">
-          <div class="flex justify-between items-start mb-4">
-            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition" data-i18n="internship-title-rt2">Stage Marketing Digital</h3>
-            <span class="text-sm font-mono text-slate-500" data-i18n="exp-date-rt2">Septembre - Décembre 2024</span>
+
+        <div class="reveal glass-card group p-7 md:p-8 rounded-3xl" style="--reveal-delay: 120ms">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
+            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors duration-300" data-i18n="internship-title-rt1">Stage Marketing Digital</h3>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 self-start" data-i18n="exp-date-rt2">Septembre - Décembre 2024</span>
           </div>
-          <a href="https://www.renault-trucks.fr/" target="_blank" 
-            class="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-xl bg-slate-400/5 border border-slate-700/50 text-slate-400 hover:bg-blue-500/10 hover:border-blue-500/50 hover:text-blue-400 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 
-                transition-all duration-300 group/company cursor-pointer">
+          <a href="https://www.renault-trucks.fr/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 mb-4 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:bg-blue-500/15 hover:border-blue-400/40 hover:text-blue-300 transition-all duration-300 group/company cursor-pointer">
             <span class="iconify text-xl" data-icon="cbi:renault"></span>
-            <p class="text-sm italic font-medium">Renault Trucks</p>
-            <span class="iconify text-xs opacity-0 group-hover/company:opacity-100 transition-opacity" data-icon="lucide:external-link"></span>
+            <p class="text-sm font-medium">Renault Trucks</p>
+            <span class="iconify text-xs opacity-50 group-hover/company:opacity-100 group-hover/company:translate-x-0.5 group-hover/company:-translate-y-0.5 transition-all" data-icon="lucide:external-link"></span>
           </a>
-          <p class="text-slate-300" data-i18n="exp-desc-rt2">Création de pages web optimisées SEO pour les véhicules, et amélioration continue du site.</p>
+          <p class="text-slate-300 leading-relaxed" data-i18n="exp-desc-rt2">Création de pages web optimisées SEO pour les véhicules, et amélioration continue du site.</p>
           <div class="flex flex-wrap gap-2 mt-6">
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 hover:scale-110 hover:bg-blue-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20">HTML</span>
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-green-500/10 text-green-400 border border-green-500/20 hover:scale-110 hover:bg-green-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/20">CSS</span>
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:scale-110 hover:bg-indigo-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/20">Marketing</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 hover:bg-blue-500/20 transition-colors duration-300">HTML</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors duration-300">CSS</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors duration-300">Marketing</span>
           </div>
         </div>
-        <div data-aos="fade-up" class="group p-8 rounded-3xl bg-slate-800/50 border border-slate-700 hover:border-blue-500/50 transition-all duration-500">
-          <div class="flex justify-between items-start mb-4">
-            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition" data-i18n="exp-title-epitech">Ambassadeur Epitech</h3>
-            <span class="text-sm font-mono text-slate-500" data-i18n="exp-date-epitech">Depuis Septembre 2022</span>
+
+        <div class="reveal glass-card group p-7 md:p-8 rounded-3xl" style="--reveal-delay: 180ms">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
+            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors duration-300" data-i18n="exp-title-epitech">Ambassadeur Epitech</h3>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 self-start" data-i18n="exp-date-epitech">Depuis Septembre 2022</span>
           </div>
-          <a class="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-xl bg-slate-400/5 border border-slate-700/50 text-slate-400 hover:bg-blue-500/10 hover:border-blue-500/50 hover:text-blue-400 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 
-                transition-all duration-300 group/company cursor-pointer">
-            <p class="text-sm italic font-medium">Epitech</p>
-          </a>
-          <p class="text-slate-300" data-i18n="exp-desc-epitech">Promotion de l'école sur des salons et lors de journées portes ouvertes.</p>
+          <span class="inline-flex items-center gap-2 mb-4 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300">
+            <p class="text-sm font-medium">Epitech</p>
+          </span>
+          <p class="text-slate-300 leading-relaxed" data-i18n="exp-desc-epitech">Promotion de l'école sur des salons et lors de journées portes ouvertes.</p>
           <div class="flex flex-wrap gap-2 mt-6">
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 hover:scale-110 hover:bg-blue-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20">Promoting</span>
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-green-500/10 text-green-400 border border-green-500/20 hover:scale-110 hover:bg-green-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/20">Echanges</span>
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:scale-110 hover:bg-indigo-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/20">Marketing</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 hover:bg-blue-500/20 transition-colors duration-300">Promoting</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors duration-300">Échanges</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors duration-300">Marketing</span>
           </div>
         </div>
-        <div data-aos="fade-up" class="group p-8 rounded-3xl bg-slate-800/50 border border-slate-700 hover:border-blue-500/50 transition-all duration-500">
-          <div class="flex justify-between items-start mb-4">
-            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition" data-i18n="exp-title-sport">Bénévole Association sportive d'Epitech</h3>
-            <span class="text-sm font-mono text-slate-500" data-i18n="exp-date-sport">Depuis Septembre 2022</span>
+
+        <div class="reveal glass-card group p-7 md:p-8 rounded-3xl" style="--reveal-delay: 240ms">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
+            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors duration-300" data-i18n="exp-title-sport">Bénévole Association sportive d'Epitech</h3>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 self-start" data-i18n="exp-date-sport">Depuis Septembre 2022</span>
           </div>
-          <a class="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-xl bg-slate-400/5 border border-slate-700/50 text-slate-400 hover:bg-blue-500/10 hover:border-blue-500/50 hover:text-blue-400 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 
-                transition-all duration-300 group/company cursor-pointer">
-            <p class="text-sm italic font-medium">Epitech</p>
-          </a>
-          <p class="text-slate-300" data-i18n="exp-descr-sport">Organisations d'évènements divers et d'entrainements de basket.</p>
+          <span class="inline-flex items-center gap-2 mb-4 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300">
+            <p class="text-sm font-medium">Epitech</p>
+          </span>
+          <p class="text-slate-300 leading-relaxed" data-i18n="exp-descr-sport">Organisations d'évènements divers et d'entrainements de basket.</p>
           <div class="flex flex-wrap gap-2 mt-6">
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 hover:scale-110 hover:bg-blue-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20">Sport</span>
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-green-500/10 text-green-400 border border-green-500/20 hover:scale-110 hover:bg-green-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/20">Evènements</span>
-            <span class="px-3 py-1 text-xs font-bold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:scale-110 hover:bg-indigo-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/20">Bénévolat</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 hover:bg-blue-500/20 transition-colors duration-300">Sport</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors duration-300">Évènements</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors duration-300">Bénévolat</span>
           </div>
         </div>
       </div>
     </section>
-  
-      <section id="projects" data-color="#2e1065" class="py-32 px-6 max-w-5xl mx-auto">
-        <h2 class="text-4xl font-bold mb-16" data-aos="fade-right" data-i18n="proj-title">Projets</h2>
-        <div class="grid md:grid-cols-2 gap-8">
-    
-          <div data-aos="zoom-in" class="project-card cursor-pointer p-8 rounded-3xl bg-slate-800/30 border border-slate-700 hover:border-blue-500/50 transition-all group"
-              data-title="Area"
-              data-full="Area est un projet Epitech de 3ème année. L'objectif était de créer une plateforme d'automatisation (style IFTTT). J'ai géré l'authentification OAuth2 pour connecter des services comme Spotify, GitHub et Discord, permettant de créer des réactions automatiques basées sur des événements précis."
-              data-tags="OAuth2, Mobile, Web, Automatisation"
-              data-icon="lucide:bot"
-              data-color="text-blue-500"
-              data-github="#">
-            <div class="flex justify-between mb-4">
-              <span class="iconify text-4xl text-blue-500" data-icon="lucide:bot"></span>
-              <span class="text-slate-500 group-hover:text-white transition"><span class="iconify text-2xl" data-icon="lucide:github"></span></span>
-            </div>
-            <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400">Area</h3>
-            <p class="text-slate-400 text-sm mb-6">Area was a web project. The objective was to implement some action-reaction with OAuth2 service.</p>
-            <div class="flex gap-3">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-blue-400">OAuth2</span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-blue-400">Mobile</span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-blue-400">Web</span>
-            </div>
-          </div>
 
-          <div data-aos="zoom-in" data-aos-delay="200" class="project-card cursor-pointer p-8 rounded-3xl bg-slate-800/30 border border-slate-700 hover:border-emerald-500/50 transition-all group"
-              data-title="R-Type"
-              data-full="Développement d'un moteur de jeu complet en C++ pour un shooter spatial multijoueur. Ce projet met en avant l'architecture ECS (Entity Component System) et la communication réseau UDP pour garantir une fluidité maximale entre les joueurs."
-              data-tags="C++, Project Architecture, Video Games, Réseaux"
-              data-icon="lucide:database"
-              data-color="text-emerald-500"
-              data-github="#">
-            <div class="flex justify-between mb-4">
-              <span class="iconify text-4xl text-emerald-500" data-icon="lucide:database"></span>
-              <span class="text-slate-500 group-hover:text-white transition"><span class="iconify text-2xl" data-icon="lucide:github"></span></span>
-            </div>
-            <h3 class="text-xl font-bold mb-2 group-hover:text-emerald-400">R-Type</h3>
-            <p class="text-slate-400 text-sm mb-6">Create a game engine, and reproduce some games to play on it.</p>
-            <div class="flex gap-3">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">C++</span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Video Games</span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Réseaux</span>
-            </div>
-          </div>
-
-          <div data-aos="zoom-in" data-aos-delay="300" class="project-card cursor-pointer p-8 rounded-3xl bg-slate-800/30 border border-slate-700 hover:border-emerald-500/50 transition-all group"
-              data-title="Aether"
-              data-full="Création d'un moteur de recherche intelligent en Python, utilisant des techniques de NLP pour améliorer la pertinence des résultats. Le projet intègre également une interface web pour faciliter les recherches et l'analyse des données."
-              data-tags="Python, NLP, Search Engine"
-              data-icon="lucide:database"
-              data-color="text-emerald-500"
-              data-github="#">
-            <div class="flex justify-between mb-4">
-              <span class="iconify text-4xl text-emerald-500" data-icon="lucide:database"></span>
-              <span class="text-slate-500 group-hover:text-white transition"><span class="iconify text-2xl" data-icon="lucide:github"></span></span>
-            </div>
-            <h3 class="text-xl font-bold mb-2 group-hover:text-emerald-400">Aether</h3>
-            <p class="text-slate-400 text-sm mb-6">The objective was to create a search engine, using ia to improve search results.</p>
-            <div class="flex gap-3">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Python</span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">NLP</span>
-            </div>
-          </div>
-
-          <div data-aos="zoom-in" data-aos-delay="400" class="project-card cursor-pointer p-8 rounded-3xl bg-slate-800/30 border border-slate-700 hover:border-blue-500/50 transition-all group"
-              data-title="Plazza"
-              data-full="Using the concurent programming, we needed to manage a 'pizzeria' with multiple threads."
-              data-tags="C++, Concurrent Programming, Threads"
-              data-icon="lucide:database"
-              data-color="text-blue-500"
-              data-github="#">
-            <div class="flex justify-between mb-4">
-              <span class="iconify text-4xl text-blue-500" data-icon="lucide:database"></span>
-              <span class="text-slate-500 group-hover:text-white transition"><span class="iconify text-2xl" data-icon="lucide:github"></span></span>
-            </div>
-            <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400">Plazza</h3>
-            <p class="text-slate-400 text-sm mb-6">Using the concurent programming, we needed to manage a "pizzeria" with multiple threads.</p>
-            <div class="flex gap-3">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-blue-400">C++</span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-blue-400">Concurrent Programming</span>
-            </div>
-          </div>
-
-          </div>
-      </section>
-
-    <section id="education" data-color="#1e1b4b" class="py-32 px-6 max-w-5xl mx-auto">
-      <h2 class="text-4xl font-bold mb-16" data-aos="fade-right" data-i18n="edu-title">Éducation</h2>
-      <div class="space-y-6">
-        <div data-aos="fade-up" class="flex flex-col md:flex-row md:items-center justify-between p-8 rounded-3xl bg-slate-800/50 border border-slate-700">
-          <div>
-            <h3 class="text-2xl font-bold">McGill University</h3>
-            <p class="text-blue-400">Certificate in Management (Spécialisation Business)</p>
-          </div>
-          <span class="text-sm font-mono text-slate-500 mt-2 md:mt-0">Montréal | 2024 - 2025</span>
+    <!-- Projets -->
+    <section id="projects" data-color="#1e113a" class="py-28 md:py-36 px-6 max-w-5xl mx-auto">
+      <div class="reveal reveal-left mb-14">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="h-px w-8 bg-indigo-400"></span>
+          <span class="text-xs font-mono uppercase tracking-widest text-indigo-300">Réalisations</span>
         </div>
-        <div data-aos="fade-up" class="flex flex-col md:flex-row md:items-center justify-between p-8 rounded-3xl bg-slate-800/50 border border-slate-700">
+        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight" data-i18n="proj-title">Projets</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="reveal reveal-zoom glass-card project-card cursor-pointer p-8 rounded-3xl group flex flex-col justify-between" style="--reveal-delay: 50ms"
+            data-title="Area"
+            data-full="Area est un projet Epitech de 3ème année. L'objectif était de créer une plateforme d'automatisation (style IFTTT). J'ai géré l'authentification OAuth2 pour connecter des services comme Spotify, GitHub et Discord, permettant de créer des réactions automatiques basées sur des événements précis."
+            data-tags="OAuth2, Mobile, Web, Automatisation"
+            data-icon="lucide:bot"
+            data-color="text-blue-400"
+            data-github="#">
           <div>
-            <h3 class="text-2xl font-bold">Epitech</h3>
-            <p class="text-blue-400">Expert en Technologie de l'Information (Bac +5)</p>
+            <div class="flex justify-between items-center mb-6">
+              <div class="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 group-hover:scale-110 transition-transform duration-300">
+                <span class="iconify text-3xl text-blue-400" data-icon="lucide:bot"></span>
+              </div>
+              <span class="text-slate-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300">
+                <span class="iconify text-xl" data-icon="lucide:arrow-up-right"></span>
+              </span>
+            </div>
+            <h3 class="text-2xl font-bold mb-2 group-hover:text-blue-400 transition-colors duration-300">Area</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">Area was a web project. The objective was to implement some action-reaction with OAuth2 service.</p>
           </div>
-          <span class="text-sm font-mono text-slate-500 mt-2 md:mt-0">Lyon | 2022 - 2027</span>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300 bg-blue-500/10 px-2.5 py-1 rounded-md">OAuth2</span>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300 bg-blue-500/10 px-2.5 py-1 rounded-md">Mobile</span>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300 bg-blue-500/10 px-2.5 py-1 rounded-md">Web</span>
+          </div>
         </div>
-        <div data-aos="fade-up" class="flex flex-col md:flex-row md:items-center justify-between p-8 rounded-3xl bg-slate-800/50 border border-slate-700">
+
+        <div class="reveal reveal-zoom glass-card project-card cursor-pointer p-8 rounded-3xl group flex flex-col justify-between" style="--reveal-delay: 110ms"
+            data-title="R-Type"
+            data-full="Développement d'un moteur de jeu complet en C++ pour un shooter spatial multijoueur. Ce projet met en avant l'architecture ECS (Entity Component System) et la communication réseau UDP pour garantir une fluidité maximale entre les joueurs."
+            data-tags="C++, Project Architecture, Video Games, Réseaux"
+            data-icon="lucide:gamepad-2"
+            data-color="text-emerald-400"
+            data-github="#">
           <div>
-            <h3 class="text-2xl font-bold">Assomption Bellevue</h3>
-            <p class="text-blue-400">Bac Spécialité NSI / Anglais</p>
+            <div class="flex justify-between items-center mb-6">
+              <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 group-hover:scale-110 transition-transform duration-300">
+                <span class="iconify text-3xl text-emerald-400" data-icon="lucide:gamepad-2"></span>
+              </div>
+              <span class="text-slate-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300">
+                <span class="iconify text-xl" data-icon="lucide:arrow-up-right"></span>
+              </span>
+            </div>
+            <h3 class="text-2xl font-bold mb-2 group-hover:text-emerald-400 transition-colors duration-300">R-Type</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">Create a game engine, and reproduce some games to play on it.</p>
           </div>
-          <span class="text-sm font-mono text-slate-500 mt-2 md:mt-0">Lyon | 2019 - 2022</span>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-md">C++</span>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-md">Video Games</span>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-md">Réseaux</span>
+          </div>
+        </div>
+
+        <div class="reveal reveal-zoom glass-card project-card cursor-pointer p-8 rounded-3xl group flex flex-col justify-between" style="--reveal-delay: 170ms"
+            data-title="Aether"
+            data-full="Création d'un moteur de recherche intelligent en Python, utilisant des techniques de NLP pour améliorer la pertinence des résultats. Le projet intègre également une interface web pour faciliter les recherches et l'analyse des données."
+            data-tags="Python, NLP, Search Engine"
+            data-icon="lucide:sparkles"
+            data-color="text-cyan-400"
+            data-github="#">
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <div class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
+                <span class="iconify text-3xl text-cyan-400" data-icon="lucide:sparkles"></span>
+              </div>
+              <span class="text-slate-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300">
+                <span class="iconify text-xl" data-icon="lucide:arrow-up-right"></span>
+              </span>
+            </div>
+            <h3 class="text-2xl font-bold mb-2 group-hover:text-cyan-400 transition-colors duration-300">Aether</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">The objective was to create a search engine, using ia to improve search results.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-md">Python</span>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-md">NLP</span>
+          </div>
+        </div>
+
+        <div class="reveal reveal-zoom glass-card project-card cursor-pointer p-8 rounded-3xl group flex flex-col justify-between" style="--reveal-delay: 230ms"
+            data-title="Plazza"
+            data-full="Using the concurent programming, we needed to manage a 'pizzeria' with multiple threads."
+            data-tags="C++, Concurrent Programming, Threads"
+            data-icon="lucide:cpu"
+            data-color="text-indigo-400"
+            data-github="#">
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 group-hover:scale-110 transition-transform duration-300">
+                <span class="iconify text-3xl text-indigo-400" data-icon="lucide:cpu"></span>
+              </div>
+              <span class="text-slate-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300">
+                <span class="iconify text-xl" data-icon="lucide:arrow-up-right"></span>
+              </span>
+            </div>
+            <h3 class="text-2xl font-bold mb-2 group-hover:text-indigo-400 transition-colors duration-300">Plazza</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">Using the concurent programming, we needed to manage a "pizzeria" with multiple threads.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded-md">C++</span>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded-md">Concurrent Programming</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- <section id="tech" data-color="#a27d0d" class="py-32 px-6 bg-slate-950/50"> -->
-    <!-- <section id="tech" data-color="#2a4074" class="py-32 px-6 bg-slate-950/50"> -->
-    <section id="tech" data-color="#10275f" class="py-32 px-6 bg-slate-950/50">
-        <div class="max-w-5xl mx-auto text-center">
-          <h2 class="text-4xl font-bold mb-16" data-aos="fade-up" data-i18n="tech-title">Stack & Outils</h2>
-    
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+    <!-- Éducation -->
+    <section id="education" data-color="#141838" class="py-28 md:py-36 px-6 max-w-5xl mx-auto">
+      <div class="reveal reveal-left mb-14">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="h-px w-8 bg-cyan-400"></span>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-300">Formation</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight" data-i18n="edu-title">Éducation</h2>
+      </div>
 
-            <div data-aos="zoom-in" data-aos-delay="100" 
-                class="group p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 hover:shadow-[0_0_30px_rgba(14,165,233,0.1)] transition-all duration-500">
-              <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-sky-500 transition-colors duration-500" data-icon="logos:visual-studio-code"></span>
-              <p class="font-bold text-slate-300 group-hover:text-white transition-colors">VS Code</p>
-            </div>
+      <div class="space-y-5">
+        <div class="reveal glass-card group flex flex-col md:flex-row md:items-center justify-between p-7 md:p-8 rounded-3xl" style="--reveal-delay: 60ms">
+          <div>
+            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors duration-300">McGill University</h3>
+            <p class="text-blue-300/90 mt-1">Certificate in Management (Spécialisation Business)</p>
+          </div>
+          <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 mt-4 md:mt-0 self-start md:self-center">Montréal | 2024 - 2025</span>
+        </div>
 
-            <div data-aos="zoom-in" data-aos-delay="200" 
-                class="group p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:shadow-[0_0_30px_rgba(249,115,22,0.1)] transition-all duration-500">
-              <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-orange-500 transition-colors duration-500" data-icon="logos:git-icon"></span>
-              <p class="font-bold text-slate-300 group-hover:text-white transition-colors">Git</p>
-            </div>
+        <div class="reveal glass-card group flex flex-col md:flex-row md:items-center justify-between p-7 md:p-8 rounded-3xl" style="--reveal-delay: 120ms">
+          <div>
+            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors duration-300">Epitech</h3>
+            <p class="text-blue-300/90 mt-1">Expert en Technologie de l'Information (Bac +5)</p>
+          </div>
+          <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 mt-4 md:mt-0 self-start md:self-center">Lyon | 2022 - 2027</span>
+        </div>
 
-            <div data-aos="zoom-in" data-aos-delay="300" 
-                class="group p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.1)] transition-all duration-500">
-              <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-emerald-500 transition-colors duration-500" data-icon="logos:mysql"></span>
-              <p class="font-bold text-slate-300 group-hover:text-white transition-colors">MySQL</p>
-            </div>
+        <div class="reveal glass-card group flex flex-col md:flex-row md:items-center justify-between p-7 md:p-8 rounded-3xl" style="--reveal-delay: 180ms">
+          <div>
+            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors duration-300">Assomption Bellevue</h3>
+            <p class="text-blue-300/90 mt-1">Bac Spécialité NSI / Anglais</p>
+          </div>
+          <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 mt-4 md:mt-0 self-start md:self-center">Lyon | 2019 - 2022</span>
+        </div>
+      </div>
+    </section>
 
-            <div data-aos="zoom-in" data-aos-delay="400" 
-                class="group p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.1)] transition-all duration-500">
-              <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-emerald-600 transition-colors duration-500" data-icon="skill-icons:mongodb"></span>
-              <p class="font-bold text-slate-300 group-hover:text-white transition-colors">MongoDB</p>
-            </div>
+    <!-- Stack & Outils -->
+    <section id="tech" data-color="#0d1d42" class="py-28 md:py-36 px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="reveal mb-14">
+          <div class="inline-flex items-center gap-3 mb-3">
+            <span class="h-px w-6 bg-blue-400"></span>
+            <span class="text-xs font-mono uppercase tracking-widest text-blue-300">Technologies</span>
+            <span class="h-px w-6 bg-blue-400"></span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight" data-i18n="tech-title">Stack & Outils</h2>
+        </div>
 
-            <div data-aos="zoom-in" data-aos-delay="500" 
-                class="group p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 hover:shadow-[0_0_30px_rgba(14,165,233,0.1)] transition-all duration-500">
-              <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-blue-600 transition-colors duration-500" data-icon="vscode-icons:file-type-docker2"></span>
-              <p class="font-bold text-slate-300 group-hover:text-white transition-colors">Docker</p>
-            </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-5 md:gap-6">
+          <div class="reveal reveal-zoom glass-card group p-7 rounded-3xl" style="--reveal-delay: 40ms">
+            <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-sky-400 group-hover:scale-110 transition-all duration-300" data-icon="logos:visual-studio-code"></span>
+            <p class="font-semibold text-slate-300 group-hover:text-white transition-colors">VS Code</p>
+          </div>
 
-            <div data-aos="zoom-in" data-aos-delay="600" 
-                  class="group p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] transition-all duration-500">
-              <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-blue-500 transition-colors duration-500" data-icon="logos:python"></span>
-              <p class="font-bold text-slate-300 group-hover:text-white transition-colors">Python</p>
-            </div>
+          <div class="reveal reveal-zoom glass-card group p-7 rounded-3xl" style="--reveal-delay: 80ms">
+            <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-orange-500 group-hover:scale-110 transition-all duration-300" data-icon="logos:git-icon"></span>
+            <p class="font-semibold text-slate-300 group-hover:text-white transition-colors">Git</p>
+          </div>
 
-            <div data-aos="zoom-in" data-aos-delay="700" 
-                class="group p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 hover:shadow-[0_0_30px_rgba(14,165,233,0.1)] transition-all duration-500">
-              <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-blue-600 transition-colors duration-500" data-icon="vscode-icons:file-type-cpp3"></span>
-              <p class="font-bold text-slate-300 group-hover:text-white transition-colors">C++</p>
-            </div>
+          <div class="reveal reveal-zoom glass-card group p-7 rounded-3xl" style="--reveal-delay: 120ms">
+            <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-emerald-400 group-hover:scale-110 transition-all duration-300" data-icon="logos:mysql"></span>
+            <p class="font-semibold text-slate-300 group-hover:text-white transition-colors">MySQL</p>
+          </div>
 
-            <div data-aos="zoom-in" data-aos-delay="800" 
-                class="group p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 hover:shadow-[0_0_30px_rgba(14,165,233,0.1)] transition-all duration-500">
-              <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-blue-600 transition-colors duration-500" data-icon="vscode-icons:file-type-c2"></span>
-              <p class="font-bold text-slate-300 group-hover:text-white transition-colors">C</p>
-            </div>
+          <div class="reveal reveal-zoom glass-card group p-7 rounded-3xl" style="--reveal-delay: 160ms">
+            <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-emerald-500 group-hover:scale-110 transition-all duration-300" data-icon="skill-icons:mongodb"></span>
+            <p class="font-semibold text-slate-300 group-hover:text-white transition-colors">MongoDB</p>
+          </div>
 
-            <div data-aos="zoom-in" data-aos-delay="900" 
-                class="group p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 hover:shadow-[0_0_30px_rgba(14,165,233,0.1)] transition-all duration-500">
-              <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-blue-600 transition-colors duration-500" data-icon="vscode-icons:file-type-go"></span>
-              <p class="font-bold text-slate-300 group-hover:text-white transition-colors">Go</p>
-            </div>
+          <div class="reveal reveal-zoom glass-card group p-7 rounded-3xl" style="--reveal-delay: 200ms">
+            <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-blue-400 group-hover:scale-110 transition-all duration-300" data-icon="vscode-icons:file-type-docker2"></span>
+            <p class="font-semibold text-slate-300 group-hover:text-white transition-colors">Docker</p>
+          </div>
 
+          <div class="reveal reveal-zoom glass-card group p-7 rounded-3xl" style="--reveal-delay: 240ms">
+            <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-blue-400 group-hover:scale-110 transition-all duration-300" data-icon="logos:python"></span>
+            <p class="font-semibold text-slate-300 group-hover:text-white transition-colors">Python</p>
+          </div>
+
+          <div class="reveal reveal-zoom glass-card group p-7 rounded-3xl" style="--reveal-delay: 280ms">
+            <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-blue-500 group-hover:scale-110 transition-all duration-300" data-icon="vscode-icons:file-type-cpp3"></span>
+            <p class="font-semibold text-slate-300 group-hover:text-white transition-colors">C++</p>
+          </div>
+
+          <div class="reveal reveal-zoom glass-card group p-7 rounded-3xl" style="--reveal-delay: 320ms">
+            <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-blue-500 group-hover:scale-110 transition-all duration-300" data-icon="vscode-icons:file-type-c2"></span>
+            <p class="font-semibold text-slate-300 group-hover:text-white transition-colors">C</p>
+          </div>
+
+          <div class="reveal reveal-zoom glass-card group p-7 rounded-3xl col-span-2 sm:col-span-1" style="--reveal-delay: 360ms">
+            <span class="iconify text-5xl mx-auto mb-4 text-slate-400 group-hover:text-cyan-400 group-hover:scale-110 transition-all duration-300" data-icon="vscode-icons:file-type-go"></span>
+            <p class="font-semibold text-slate-300 group-hover:text-white transition-colors">Go</p>
           </div>
         </div>
-      </section>
-    </div>
-
-    <footer id="contact" data-color="#0f172a" class="py-20 px-6 border-t border-slate-800 text-center">
-      <h2 class="text-2xl font-bold mb-8" data-i18n="contact-title">On travaille ensemble ?</h2>
-      <div class="flex justify-center gap-6">
-        <a href="https://www.linkedin.com/in/axel-petitjean-645237266/" target="_blank" class="p-4 bg-slate-800 rounded-full hover:bg-blue-600 transition-all duration-300 hover:-translate-y-2">
-          <span class="iconify text-2xl" data-icon="lucide:linkedin"></span>
-        </a>
-        <a href="mailto:axel.petitjean@epitech.eu" class="p-4 bg-slate-800 rounded-full hover:bg-emerald-600 transition-all duration-300 hover:-translate-y-2">
-          <span class="iconify text-2xl" data-icon="lucide:mail"></span>
-        </a>
-        <a href="https://github.com/AxelPtjn" target="_blank" class="p-4 bg-slate-800 rounded-full hover:bg-slate-700 transition-all duration-300 hover:-translate-y-2">
-          <span class="iconify text-2xl" data-icon="lucide:github"></span>
-        </a>
       </div>
-      <p class="mt-12 text-slate-500 text-sm font-mono">© 2026 Axel Ptjn</p>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" data-color="#090f1d" class="py-24 pb-32 md:pb-24 px-6 border-t border-white/10 text-center">
+      <div class="reveal max-w-xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-8" data-i18n="contact-title">On travaille ensemble ?</h2>
+        <div class="flex justify-center gap-5">
+          <a href="https://www.linkedin.com/in/axel-petitjean-645237266/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+            class="p-4 bg-white/[0.04] border border-white/10 rounded-full hover:bg-blue-600 hover:border-blue-400 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300 hover:-translate-y-1.5">
+            <span class="iconify text-2xl" data-icon="lucide:linkedin"></span>
+          </a>
+          <a href="mailto:axel.petitjean@epitech.eu" aria-label="Email"
+            class="p-4 bg-white/[0.04] border border-white/10 rounded-full hover:bg-emerald-600 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-500/30 transition-all duration-300 hover:-translate-y-1.5">
+            <span class="iconify text-2xl" data-icon="lucide:mail"></span>
+          </a>
+          <a href="https://github.com/AxelPtjn" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+            class="p-4 bg-white/[0.04] border border-white/10 rounded-full hover:bg-slate-700 hover:border-slate-500 hover:shadow-lg hover:shadow-white/10 transition-all duration-300 hover:-translate-y-1.5">
+            <span class="iconify text-2xl" data-icon="lucide:github"></span>
+          </a>
+        </div>
+        <p class="mt-12 text-slate-500 text-xs font-mono tracking-wider">© 2026 Axel Petitjean</p>
+      </div>
     </footer>
+  </div>
 
-    <script type="module" src="/src/main.js"></script>
-
-  <div id="project-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+  <!-- Modale Projet -->
+  <div id="project-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 opacity-0 pointer-events-none">
     <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-md" id="modal-backdrop"></div>
-  
-    <div class="relative bg-slate-900 border border-slate-700 w-full max-w-2xl p-8 md:p-12 rounded-[2rem] shadow-2xl transform scale-90 transition-transform duration-300" id="modal-content">
-      <button id="close-modal" class="absolute top-6 right-6 p-2 rounded-full bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer">
-        <span class="iconify text-2xl" data-icon="lucide:x"></span>
+
+    <div class="relative bg-slate-900/95 backdrop-blur-2xl border border-white/15 w-full max-w-2xl p-8 md:p-12 rounded-[2rem] shadow-2xl shadow-black/60 transform scale-95 opacity-0" id="modal-content">
+      <button id="close-modal" aria-label="Fermer" class="absolute top-6 right-6 p-2.5 rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-all duration-200 cursor-pointer">
+        <span class="iconify text-xl" data-icon="lucide:x"></span>
       </button>
 
-     <div id="modal-body"></div>
+      <div id="modal-body"></div>
     </div>
   </div>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
