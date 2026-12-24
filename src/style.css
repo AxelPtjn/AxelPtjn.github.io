@@ -1,57 +1,240 @@
 @import "tailwindcss";
 
-/* Garde tes styles personnalisés en dessous
-body {
-  @apply bg-slate-900 text-white overflow-x-hidden;
-}*/
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
 
-html {
-  scroll-behavior: smooth;
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    transition: background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    background-color: #0b1120;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+  }
 }
 
-/* Effet Liquid Glass pour l'onglet actif */
-.active-link {
-  @apply bg-white/20 backdrop-blur-lg border border-white/30 text-white shadow-[0_0_15px_rgba(255,255,255,0.1)];
-  transform: translateY(-2px);
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
 }
 
-/* Transition douce pour tous les liens de la nav */
-nav a {
-  @apply transition-all duration-300 ease-in-out px-4 py-2 rounded-full;
+/* Scroll progress bar */
+#scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
-body {
-  /* On définit une transition sur la couleur de fond */
-  transition: background-color 1.2s cubic-bezier(0.23, 1, 0.32, 1);
-  background-color: #0f172a; /* Couleur initiale (Slate 900) */
-  will-change: background-color;
+/* Ambient background layer (always behind content) */
+#app {
+  position: relative;
 }
 
-/* On s'assure que les sections sont transparentes pour laisser voir le fond du body */
-section {
-  background-color: transparent !important;
-}
-
-/* Optionnel : un petit effet de "vignettage" pour que le centre soit plus clair que les bords */
 #app::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.07) 0%, transparent 55%),
+    radial-gradient(circle at center, transparent 20%, rgba(2, 6, 23, 0.55) 100%);
   pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle dot grid texture */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%);
+}
+
+/* Sections transparent & above ambient layer */
+section, footer {
+  position: relative;
+  z-index: 10;
+  background-color: transparent !important;
+}
+
+/* Floating Navigation & Sliding Pill */
+nav {
+  box-shadow:
+    0 10px 40px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+#nav-pill {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+  will-change: transform, width;
+}
+
+nav a {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+nav a.active-link {
+  color: #ffffff;
+}
+
+/* Glassmorphic Card with Interactive Spotlight */
+.glass-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 4px 24px -4px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.4s ease;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(96, 165, 250, 0.12),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow:
+    0 20px 40px -15px rgba(0, 0, 0, 0.45),
+    0 0 30px -10px rgba(59, 130, 246, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-card > * {
+  position: relative;
   z-index: 1;
 }
 
-/* Empêche le défilement du site quand la modale est ouverte */
+/* Smooth Scroll Reveal System */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-left {
+  transform: translateX(-24px);
+}
+
+.reveal.reveal-zoom {
+  transform: scale(0.95) translateY(16px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle Hero Ambient Float */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-48%, -53%) scale(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 12s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.35), 0 0 0 0 rgba(59, 130, 246, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.5), 0 0 0 8px rgba(59, 130, 246, 0);
+  }
+}
+
+.avatar-glow {
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+/* Modal transitions */
 .modal-open {
   overflow: hidden;
 }
 
-/* On s'assure que la modale est au-dessus de tout */
 #project-modal {
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity;
 }
 
 #modal-content {
-  will-change: transform;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
