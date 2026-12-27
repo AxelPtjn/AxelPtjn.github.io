@@ -291,30 +291,81 @@ if (heroCanvas && !prefersReducedMotion) {
 }
 
 // --- 5. Modale Projets avec transition fluide ---
+function sanitizeExternalUrl(rawUrl) {
+  if (!rawUrl || rawUrl === '#') return '#';
+  try {
+    const parsed = new URL(rawUrl, window.location.origin);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    // URL invalide
+  }
+  return '#';
+}
+
+function sanitizeToken(value, pattern, fallback) {
+  return typeof value === 'string' && pattern.test(value) ? value : fallback;
+}
+
 function openModal(card) {
   const data = card.dataset;
   const githubLabel = translations[currentLang]?.['modal-github'] || 'Voir le dépôt GitHub';
+  const safeColor = sanitizeToken(data.color, /^text-[a-z]+-\d{2,3}$/, 'text-blue-400');
+  const safeIcon = sanitizeToken(data.icon, /^[a-z0-9-]+:[a-z0-9-]+$/i, 'lucide:folder');
+  const safeGithubUrl = sanitizeExternalUrl(data.github);
 
-  modalBody.innerHTML = `
-    <div class="flex items-center gap-4 mb-6">
-      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-        <span class="iconify text-4xl ${data.color}" data-icon="${data.icon}"></span>
-      </div>
-      <h3 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">${data.title}</h3>
-    </div>
-    <div class="flex flex-wrap gap-2 mb-6">
-      ${data.tags.split(',').map(tag => `<span class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 rounded-md">${tag.trim()}</span>`).join('')}
-    </div>
-    <div class="prose prose-invert">
-      <p class="text-slate-300 text-base md:text-lg leading-relaxed mb-8">${data.full}</p>
-    </div>
-    <div class="pt-6 border-t border-white/10 flex justify-between items-center">
-      <a href="${data.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3 rounded-xl transition-all duration-300 font-semibold shadow-lg shadow-blue-500/25 hover:-translate-y-0.5">
-        <span class="iconify text-xl" data-icon="lucide:github"></span>
-        <span>${githubLabel}</span>
-      </a>
-    </div>
-  `;
+  const header = document.createElement('div');
+  header.className = 'flex items-center gap-4 mb-6';
+
+  const iconWrapper = document.createElement('div');
+  iconWrapper.className = 'p-3.5 rounded-2xl bg-white/5 border border-white/10';
+  const iconSpan = document.createElement('span');
+  iconSpan.className = `iconify text-4xl ${safeColor}`;
+  iconSpan.setAttribute('data-icon', safeIcon);
+  iconWrapper.appendChild(iconSpan);
+
+  const titleEl = document.createElement('h3');
+  titleEl.className = 'text-3xl md:text-4xl font-extrabold tracking-tight text-white';
+  titleEl.textContent = data.title || '';
+
+  header.append(iconWrapper, titleEl);
+
+  const tagsContainer = document.createElement('div');
+  tagsContainer.className = 'flex flex-wrap gap-2 mb-6';
+  (data.tags || '').split(',').forEach(rawTag => {
+    const trimmed = rawTag.trim();
+    if (!trimmed) return;
+    const tagEl = document.createElement('span');
+    tagEl.className = 'text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 rounded-md';
+    tagEl.textContent = trimmed;
+    tagsContainer.appendChild(tagEl);
+  });
+
+  const prose = document.createElement('div');
+  prose.className = 'prose prose-invert';
+  const descEl = document.createElement('p');
+  descEl.className = 'text-slate-300 text-base md:text-lg leading-relaxed mb-8';
+  descEl.textContent = data.full || '';
+  prose.appendChild(descEl);
+
+  const footer = document.createElement('div');
+  footer.className = 'pt-6 border-t border-white/10 flex justify-between items-center';
+  const githubLink = document.createElement('a');
+  githubLink.href = safeGithubUrl;
+  githubLink.target = '_blank';
+  githubLink.rel = 'noopener noreferrer';
+  githubLink.className = 'inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3 rounded-xl transition-all duration-300 font-semibold shadow-lg shadow-blue-500/25 hover:-translate-y-0.5';
+
+  const linkIcon = document.createElement('span');
+  linkIcon.className = 'iconify text-xl';
+  linkIcon.setAttribute('data-icon', 'lucide:github');
+  const linkText = document.createElement('span');
+  linkText.textContent = githubLabel;
+  githubLink.append(linkIcon, linkText);
+  footer.appendChild(githubLink);
+
+  modalBody.replaceChildren(header, tagsContainer, prose, footer);
 
   document.body.classList.add('modal-open');
   modal.classList.remove('opacity-0', 'pointer-events-none');
