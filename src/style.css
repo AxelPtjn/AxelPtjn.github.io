@@ -41,6 +41,15 @@
   background: rgba(148, 163, 184, 0.45);
 }
 
+/* Hide scrollbar for horizontal mobile nav */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Scroll progress bar */
 #scroll-progress {
   transform-origin: left;
@@ -102,6 +111,42 @@ nav a {
 
 nav a.active-link {
   color: #ffffff;
+}
+
+/* Mobile Burger Icon Morph */
+.burger-line {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+  transform-origin: center;
+}
+
+#mobile-menu-btn[aria-expanded="true"] .burger-line-1 {
+  transform: translateY(5px) rotate(45deg);
+}
+
+#mobile-menu-btn[aria-expanded="true"] .burger-line-2 {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+#mobile-menu-btn[aria-expanded="true"] .burger-line-3 {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Mobile Dropdown Menu Transition */
+#mobile-menu {
+  transition:
+    opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top center;
+  will-change: opacity, transform;
+}
+
+#mobile-menu a.active-link {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Glassmorphic Card with Interactive Spotlight */
@@ -193,6 +238,48 @@ nav a.active-link {
   animation: float-slow 12s ease-in-out infinite;
 }
 
+@keyframes float-badge {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-badge {
+  animation: float-badge 6s ease-in-out infinite;
+}
+
+.animate-float-badge-delayed {
+  animation: float-badge 7.5s ease-in-out 1.5s infinite;
+}
+
+/* Global subtle cursor aura */
+#cursor-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, rgba(99, 102, 241, 0.03) 40%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: opacity 0.4s ease;
+  will-change: left, top;
+}
+
+/* Right side section dots */
+.side-dot {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-dot.active {
+  height: 24px;
+  background-color: #60a5fa;
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.8);
+}
+
 @keyframes pulse-ring {
   0%, 100% {
     box-shadow: 0 0 25px rgba(59, 130, 246, 0.35), 0 0 0 0 rgba(59, 130, 246, 0.25);
@@ -236,5 +323,12 @@ nav a.active-link {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Disable hover-only cursor glow on touch devices */
+@media (hover: none) {
+  #cursor-glow {
+    display: none !important;
   }
 }
