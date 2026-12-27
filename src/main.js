@@ -1,43 +1,170 @@
 import './style.css'
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import '@iconify/iconify';
 
-// Initialisation des effets de scroll
-AOS.init({
-  duration: 1000,
-  once: false,
-});
-
 const sections = document.querySelectorAll('section, footer');
-const navLinks = document.querySelectorAll('nav a');
+const navLinks = document.querySelectorAll('#main-nav a');
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileNavLinks = document.querySelectorAll('#mobile-menu a');
+const sideDots = document.querySelectorAll('#side-dots a');
+const navPill = document.getElementById('nav-pill');
+const scrollProgress = document.getElementById('scroll-progress');
+const cursorGlow = document.getElementById('cursor-glow');
 const modal = document.getElementById('project-modal');
 const modalContent = document.getElementById('modal-content');
 const modalBody = document.getElementById('modal-body');
 const backdrop = document.getElementById('modal-backdrop');
 const closeBtn = document.getElementById('close-modal');
 const projectCards = document.querySelectorAll('.project-card');
+const glassCards = document.querySelectorAll('.glass-card');
 
-window.addEventListener('scroll', () => {
-  let current = '';
+// --- 1. Révélation fluide au scroll (IntersectionObserver) ---
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px'
+});
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// --- 2. Pilule de navigation glissante & barre de progression ---
+function moveNavPill(activeLink) {
+  if (!activeLink || !navPill) return;
+  navPill.style.width = `${activeLink.offsetWidth}px`;
+  navPill.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+  navPill.style.opacity = '1';
+
+  const nav = activeLink.parentElement;
+  if (nav && nav.scrollWidth > nav.clientWidth) {
+    const targetScroll = activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2;
+    nav.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+  }
+}
+
+function updateScrollUI() {
+  const scrollY = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? Math.min(scrollY / docHeight, 1) : 0;
+
+  if (scrollProgress) {
+    scrollProgress.style.transform = `scaleX(${progress})`;
+  }
+
+  let current = sections[0]?.getAttribute('id') || 'home';
+  const viewportMid = scrollY + window.innerHeight * 0.4;
 
   sections.forEach(section => {
-    const sectionTop = section.offsetTop;
-    const sectionHeight = section.clientHeight;
-    // On détecte si la section occupe le milieu de l'écran
-    if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+    if (viewportMid >= section.offsetTop) {
       current = section.getAttribute('id');
     }
   });
 
+  // Si tout en bas de la page, activer le dernier lien (contact)
+  if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+    current = sections[sections.length - 1]?.getAttribute('id') || current;
+  }
+
+  let activeLink = null;
   navLinks.forEach(link => {
-    link.classList.remove('active-link');
-    if (link.getAttribute('href').includes(current)) {
-      link.classList.add('active-link');
+    const isActive = link.getAttribute('href') === `#${current}`;
+    link.classList.toggle('active-link', isActive);
+    if (isActive) activeLink = link;
+  });
+
+  mobileNavLinks.forEach(link => {
+    const isActive = link.getAttribute('href') === `#${current}`;
+    link.classList.toggle('active-link', isActive);
+  });
+
+  sideDots.forEach(dotLink => {
+    const dot = dotLink.querySelector('.side-dot');
+    if (dot) {
+      dot.classList.toggle('active', dotLink.getAttribute('href') === `#${current}`);
     }
   });
+
+  moveNavPill(activeLink);
+}
+
+let isTicking = false;
+let isMobileMenuOpen = false;
+let menuOpenScrollY = 0;
+
+function openMobileMenu() {
+  if (!mobileMenu || !mobileMenuBtn) return;
+  isMobileMenuOpen = true;
+  menuOpenScrollY = window.scrollY;
+  mobileMenuBtn.setAttribute('aria-expanded', 'true');
+  mobileMenu.classList.remove('opacity-0', '-translate-y-3', 'scale-95', 'pointer-events-none');
+  mobileMenu.classList.add('opacity-100', 'translate-y-0', 'scale-100', 'pointer-events-auto');
+}
+
+function closeMobileMenu() {
+  if (!mobileMenu || !mobileMenuBtn || !isMobileMenuOpen) return;
+  isMobileMenuOpen = false;
+  mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'scale-100', 'pointer-events-auto');
+  mobileMenu.classList.add('opacity-0', '-translate-y-3', 'scale-95', 'pointer-events-none');
+}
+
+if (mobileMenuBtn && mobileMenu) {
+  mobileMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isMobileMenuOpen) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
+  });
+
+  mobileNavLinks.forEach(link => {
+    link.addEventListener('click', () => closeMobileMenu());
+  });
+
+  document.addEventListener('click', (e) => {
+    if (isMobileMenuOpen && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isMobileMenuOpen) {
+      closeMobileMenu();
+    }
+  });
+}
+
+window.addEventListener('scroll', () => {
+  if (isMobileMenuOpen && Math.abs(window.scrollY - menuOpenScrollY) > 12) {
+    closeMobileMenu();
+  }
+
+  if (!isTicking) {
+    window.requestAnimationFrame(() => {
+      updateScrollUI();
+      isTicking = false;
+    });
+    isTicking = true;
+  }
+}, { passive: true });
+
+window.addEventListener('resize', () => {
+  const activeLink = document.querySelector('#main-nav a.active-link');
+  moveNavPill(activeLink);
 });
 
+// Position initiale de la pilule après chargement des polices
+window.addEventListener('load', updateScrollUI);
+updateScrollUI();
+
+// --- 3. Transition fluide de la couleur de fond par section ---
 const colorObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -47,54 +174,166 @@ const colorObserver = new IntersectionObserver((entries) => {
       }
     }
   });
-}, { threshold: 0.2 }); // Se déclenche quand 20% de la zone est visible
+}, { threshold: 0.25 });
 
-// L'observer utilise la liste "sections" qui contient maintenant aussi le footer
 sections.forEach(sec => colorObserver.observe(sec));
 
+// --- 4. Effet Spotlight interactif & Halo global du curseur ---
+if (cursorGlow) {
+  window.addEventListener('mousemove', (e) => {
+    cursorGlow.style.left = `${e.clientX}px`;
+    cursorGlow.style.top = `${e.clientY}px`;
+    cursorGlow.classList.remove('opacity-0');
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => {
+    cursorGlow.classList.add('opacity-0');
+  });
+}
+
+glassCards.forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+  });
+});
+
+// --- 4b. Constellation interactive dans le Hero ---
+const heroCanvas = document.getElementById('hero-canvas');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (heroCanvas && !prefersReducedMotion) {
+  const ctx = heroCanvas.getContext('2d');
+  let particles = [];
+  let mouse = { x: null, y: null };
+  let animFrameId = null;
+
+  function resizeCanvas() {
+    heroCanvas.width = heroCanvas.offsetWidth;
+    heroCanvas.height = heroCanvas.offsetHeight;
+    const count = Math.min(55, Math.floor((heroCanvas.width * heroCanvas.height) / 22000));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * heroCanvas.width,
+      y: Math.random() * heroCanvas.height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.6 + 0.8
+    }));
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    const rect = heroCanvas.getBoundingClientRect();
+    if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    } else {
+      mouse.x = null;
+      mouse.y = null;
+    }
+  }, { passive: true });
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > heroCanvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > heroCanvas.height) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(96, 165, 250, 0.55)';
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(96, 165, 250, ${(1 - dist / 130) * 0.18})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+
+      if (mouse.x !== null && mouse.y !== null) {
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 160) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 160) * 0.35})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    animFrameId = requestAnimationFrame(drawParticles);
+  }
+
+  resizeCanvas();
+  drawParticles();
+  window.addEventListener('resize', resizeCanvas);
+}
+
+// --- 5. Modale Projets avec transition fluide ---
 function openModal(card) {
   const data = card.dataset;
-  
-  // Injection du contenu HTML dans la modale
+  const githubLabel = translations[currentLang]?.['modal-github'] || 'Voir le dépôt GitHub';
+
   modalBody.innerHTML = `
     <div class="flex items-center gap-4 mb-6">
-      <span class="iconify text-5xl ${data.color}" data-icon="${data.icon}"></span>
-      <h3 class="text-4xl font-bold text-white">${data.title}</h3>
+      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+        <span class="iconify text-4xl ${data.color}" data-icon="${data.icon}"></span>
+      </div>
+      <h3 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">${data.title}</h3>
     </div>
     <div class="flex flex-wrap gap-2 mb-6">
-      ${data.tags.split(',').map(tag => `<span class="text-[10px] font-bold uppercase tracking-widest text-blue-400 border border-blue-500/20 px-2 py-1 rounded-md">${tag.trim()}</span>`).join('')}
+      ${data.tags.split(',').map(tag => `<span class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 rounded-md">${tag.trim()}</span>`).join('')}
     </div>
     <div class="prose prose-invert">
-      <p class="text-slate-300 text-lg leading-relaxed mb-8">${data.full}</p>
+      <p class="text-slate-300 text-base md:text-lg leading-relaxed mb-8">${data.full}</p>
     </div>
-    <div class="pt-8 border-t border-slate-800 flex justify-between items-center">
-      <a href="${data.github}" target="_blank" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-xl transition-all font-bold shadow-lg shadow-blue-500/20">
+    <div class="pt-6 border-t border-white/10 flex justify-between items-center">
+      <a href="${data.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3 rounded-xl transition-all duration-300 font-semibold shadow-lg shadow-blue-500/25 hover:-translate-y-0.5">
         <span class="iconify text-xl" data-icon="lucide:github"></span>
-        Voir le dépôt GitHub
+        <span>${githubLabel}</span>
       </a>
     </div>
   `;
 
-  // Animation : on affiche la modale et on fait "grossir" le contenu vers nous
   document.body.classList.add('modal-open');
   modal.classList.remove('opacity-0', 'pointer-events-none');
-  setTimeout(() => {
-    modalContent.classList.remove('scale-90');
-    modalContent.classList.add('scale-100');
-  }, 10);
+  requestAnimationFrame(() => {
+    modalContent.classList.remove('scale-95', 'opacity-0');
+    modalContent.classList.add('scale-100', 'opacity-100');
+  });
 }
 
 function closeModal() {
-  modalContent.classList.remove('scale-100');
-  modalContent.classList.add('scale-90'); // Effet de recul
+  modalContent.classList.remove('scale-100', 'opacity-100');
+  modalContent.classList.add('scale-95', 'opacity-0');
   modal.classList.add('opacity-0', 'pointer-events-none');
-  
+
   setTimeout(() => {
     document.body.classList.remove('modal-open');
-  }, 300);
+  }, 350);
 }
 
-// Écouteurs d'événements
 projectCards.forEach(card => {
   card.addEventListener('click', () => openModal(card));
 });
@@ -102,19 +341,19 @@ projectCards.forEach(card => {
 closeBtn.addEventListener('click', closeModal);
 backdrop.addEventListener('click', closeModal);
 
-// Fermer avec la touche Echap
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !modal.classList.contains('opacity-0')) {
     closeModal();
   }
 });
 
+// --- 6. Traductions FR / EN ---
 const translations = {
   fr: {
     "nav-home": "Accueil",
     "nav-experience": "Expériences",
     "nav-projects": "Projets",
-    "nav-education": "Education",
+    "nav-education": "Éducation",
     "nav-tech": "Technos",
     "nav-contact": "Contact",
     "hero-location": "📍 Actuellement à Montréal, Canada",
@@ -124,9 +363,10 @@ const translations = {
     "hero-subtitle4": " McGill Montréal",
     "hero-description": "Passionné par le code, l'IA et l'analyse de données.",
     "hero-btn": "Découvrir mon profil",
+    "hero-btn-projects": "Voir mes projets",
     "exp-title": "Expériences",
     "exp-date-rt1": "Mars - Juillet 2025",
-    "exp-desc-rt1": "Recherche du client unique dans les base de données, à partir de critères business, et création d'un script pour automatiser le processus.",
+    "exp-desc-rt1": "Recherche du client unique dans les bases de données, à partir de critères business, et création d'un script pour automatiser le processus.",
     "exp-date-rt2": "Septembre - Décembre 2024",
     "exp-desc-rt2": "Création de pages web optimisées SEO pour les véhicules, et amélioration continue du site.",
     "proj-title": "Projets",
@@ -135,11 +375,13 @@ const translations = {
     "contact-title": "On travaille ensemble ?",
     "internship-title-rt1": "Stage Marketing Digital",
     "internship-title-rt2": "Stage Data / IA",
-    "exp-date-epitech": "Depuis Spetembre 2022",
+    "exp-date-epitech": "Depuis Septembre 2022",
+    "exp-date-sport": "Depuis Septembre 2022",
     "exp-title-sport": "Bénévole, Association sportive d'Epitech",
-    "exp-descr-sport": "Organisations d'évènements divers et d'entrainements de basket.",
+    "exp-descr-sport": "Organisation d'évènements divers et d'entrainements de basket.",
     "exp-title-epitech": "Ambassadeur Epitech",
     "exp-desc-epitech": "Promotion de l'école sur des salons et lors de journées portes ouvertes.",
+    "modal-github": "Voir le dépôt GitHub",
   },
   en: {
     "nav-home": "Home",
@@ -155,6 +397,7 @@ const translations = {
     "hero-subtitle4": " McGill Montreal",
     "hero-description": "Passionate about coding, AI, and data analysis.",
     "hero-btn": "View my profile",
+    "hero-btn-projects": "View projects",
     "exp-title": "Experiences",
     "exp-date-rt1": "March - July 2025",
     "exp-desc-rt1": "Customer data matching based on business criteria and script creation for process automation.",
@@ -167,10 +410,12 @@ const translations = {
     "internship-title-rt1": "Digital Marketing Internship",
     "internship-title-rt2": "Data / AI Internship",
     "exp-date-epitech": "Since September 2022",
+    "exp-date-sport": "Since September 2022",
     "exp-title-sport": "Volunteer, Epitech Sports Association",
     "exp-descr-sport": "Organization of various events and basketball training sessions.",
     "exp-title-epitech": "Epitech Ambassador",
     "exp-desc-epitech": "Promotion of the school at fairs and during open house events.",
+    "modal-github": "View GitHub Repository",
   }
 };
 
@@ -179,18 +424,30 @@ let currentLang = localStorage.getItem('lang') || 'fr';
 function updateText() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    // On vérifie si la clé existe pour éviter le "undefined"
     if (translations[currentLang][key]) {
       el.innerText = translations[currentLang][key];
     }
   });
-  document.getElementById('lang-text').innerText = currentLang;
+  const langText = document.getElementById('lang-text');
+  if (langText) {
+    langText.innerText = currentLang;
+  }
+  // Recalculer la taille de la pilule car les libellés changent de largeur
+  requestAnimationFrame(() => {
+    const activeLink = document.querySelector('#main-nav a.active-link');
+    moveNavPill(activeLink);
+  });
 }
 
 document.getElementById('lang-switch').addEventListener('click', () => {
-  currentLang = currentLang === 'fr' ? 'en' : 'fr';
-  localStorage.setItem('lang', currentLang);
-  updateText();
+  const langText = document.getElementById('lang-text');
+  if (langText) langText.classList.add('opacity-0');
+  setTimeout(() => {
+    currentLang = currentLang === 'fr' ? 'en' : 'fr';
+    localStorage.setItem('lang', currentLang);
+    updateText();
+    if (langText) langText.classList.remove('opacity-0');
+  }, 150);
 });
 
 updateText();
