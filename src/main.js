@@ -310,7 +310,7 @@ function sanitizeToken(value, pattern, fallback) {
 
 function openModal(card) {
   const data = card.dataset;
-  const githubLabel = translations[currentLang]?.['modal-github'] || 'Voir le dépôt GitHub';
+  const githubLabel = data.linkLabel || translations[currentLang]?.['modal-github'] || 'Voir le dépôt GitHub';
   const safeColor = sanitizeToken(data.color, /^text-[a-z]+-\d{2,3}$/, 'text-blue-400');
   const safeIcon = sanitizeToken(data.icon, /^[a-z0-9-]+:[a-z0-9-]+$/i, 'lucide:folder');
   const safeGithubUrl = sanitizeExternalUrl(data.github);
@@ -345,7 +345,7 @@ function openModal(card) {
   const prose = document.createElement('div');
   prose.className = 'prose prose-invert';
   const descEl = document.createElement('p');
-  descEl.className = 'text-slate-300 text-base md:text-lg leading-relaxed mb-8';
+  descEl.className = 'text-slate-300 text-base md:text-lg leading-relaxed mb-8 whitespace-pre-line';
   descEl.textContent = data.full || '';
   prose.appendChild(descEl);
 
@@ -386,7 +386,10 @@ function closeModal() {
 }
 
 projectCards.forEach(card => {
-  card.addEventListener('click', () => openModal(card));
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    openModal(card);
+  });
 });
 
 closeBtn.addEventListener('click', closeModal);
@@ -407,24 +410,38 @@ const translations = {
     "nav-education": "Éducation",
     "nav-tech": "Technos",
     "nav-contact": "Contact",
-    "hero-location": "📍 Actuellement à Montréal, Canada",
-    "hero-subtitle": "Étudiant en 4ème année à ",
+    "hero-location": "📍 Actuellement à Lyon, France",
+    "hero-subtitle": "Élève ingénieur en 5ème année à ",
     "hero-subtitle2": "Epitech Lyon",
-    "hero-subtitle3": ", spécialisation Business Management à",
-    "hero-subtitle4": " McGill Montréal",
-    "hero-description": "Passionné par le code, l'IA et l'analyse de données.",
+    "hero-subtitle3": ", spécialisé en ",
+    "hero-subtitle4": "Data & IA",
+    "hero-description": "Diplômé du Certificate in Management à McGill (Montréal).\nCo-fondateur de plateformes web & mobile.\nRecherche un stage de fin d'études de 6 mois (Mars - Août 2027).",
     "hero-btn": "Découvrir mon profil",
     "hero-btn-projects": "Voir mes projets",
     "exp-title": "Expériences",
+    "internship-title-al": "Stage Data / IA",
+    "exp-date-al": "Sept. 2026 - Fév. 2027",
+    "exp-desc-al-1": "Déploiement et affinage d'une IA de synthèse d'appels au service client pour automatiser les comptes rendus.",
+    "exp-desc-al-2": "Analyse statistique de la performance (activité du service santé, taux de rappel, satisfaction client) via le suivi de KPI.",
     "exp-date-rt1": "Mars - Juillet 2025",
-    "exp-desc-rt1": "Recherche du client unique dans les bases de données, à partir de critères business, et création d'un script pour automatiser le processus.",
-    "exp-date-rt2": "Septembre - Décembre 2024",
-    "exp-desc-rt2": "Création de pages web optimisées SEO pour les véhicules, et amélioration continue du site.",
+    "exp-desc-rt1-1": "Développement d'un système de sirétisation automatique de leads avec matching progressif (SIRET, SIREN, noms).",
+    "exp-desc-rt1-2": "Mise en place de prétraitements avancés et de fuzzy/phonetic matching.",
+    "exp-desc-rt1-3": "Rapprochement avec le référentiel client à partir des données INSEE SIRENE.",
+    "exp-date-rt2": "Septembre - Décembre 2023",
+    "exp-desc-rt2-1": "Pilotage et gestion des pages web pour les 35 sites marchés internationaux (échanges quotidiens en anglais).",
+    "exp-desc-rt2-2": "Participation aux évolutions des interfaces et optimisation SEO.",
+    "exp-desc-rt2-3": "Amélioration continue de l'expérience utilisateur (UX) sur les sites marchés.",
     "proj-title": "Projets",
+    "proj-puply-short": "Co-fondateur et développeur principal : architecture logicielle, application mobile et plateforme web.",
+    "proj-car-title": "Prédiction Valeur Auto · 2026",
+    "proj-car-short": "IA d'estimation de la perte de valeur d'un véhicule avec 97% de précision (Keras & Pyplot).",
+    "proj-inspire-short": "Co-fondateur d'une marketplace mettant en relation des conférenciers avec des entreprises et écoles.",
     "edu-title": "Éducation",
+    "edu-epitech-desc": "Programme Grande École (Bac +5) - Spécialisation IA, Data & Cybersécurité",
+    "edu-mcgill-desc": "Certificate in Management obtenu - Gestion de projet & management d'équipes (cursus en anglais)",
     "tech-title": "Stack & Outils",
     "contact-title": "On travaille ensemble ?",
-    "internship-title-rt1": "Stage Marketing Digital",
+    "internship-title-rt1": "Stage Webmaster",
     "internship-title-rt2": "Stage Data / IA",
     "exp-date-epitech": "Depuis Septembre 2022",
     "exp-date-sport": "Depuis Septembre 2022",
@@ -441,24 +458,38 @@ const translations = {
     "nav-education": "Education",
     "nav-tech": "Stack",
     "nav-contact": "Contact",
-    "hero-location": "📍 Currently in Montreal, Canada",
-    "hero-subtitle": "4th year student at ",
+    "hero-location": "📍 Currently in Lyon, France",
+    "hero-subtitle": "5th year engineering student at ",
     "hero-subtitle2": "Epitech Lyon",
-    "hero-subtitle3": ", specializing in Business Management at",
-    "hero-subtitle4": " McGill Montreal",
-    "hero-description": "Passionate about coding, AI, and data analysis.",
+    "hero-subtitle3": ", specializing in ",
+    "hero-subtitle4": "Data & AI",
+    "hero-description": "Certificate in Management graduate from McGill (Montreal).\nCo-founder of web & mobile platforms.\nSeeking a 6-month final-year internship (March - August 2027).",
     "hero-btn": "View my profile",
     "hero-btn-projects": "View projects",
     "exp-title": "Experiences",
+    "internship-title-al": "Data / AI Internship",
+    "exp-date-al": "Sept 2026 - Feb 2027",
+    "exp-desc-al-1": "Deployment and fine-tuning of a call summarization AI in customer service to automate call reports.",
+    "exp-desc-al-2": "Statistical performance analysis (healthcare service activity, callback rate, customer satisfaction) via KPI tracking.",
     "exp-date-rt1": "March - July 2025",
-    "exp-desc-rt1": "Customer data matching based on business criteria and script creation for process automation.",
-    "exp-date-rt2": "September - December 2024",
-    "exp-desc-rt2": "Creation of SEO-optimized web pages for vehicles and continuous website improvement.",
+    "exp-desc-rt1-1": "Development of an automated lead SIRET enrichment system with progressive matching (SIRET, SIREN, company names).",
+    "exp-desc-rt1-2": "Implementation of advanced preprocessing and fuzzy/phonetic matching.",
+    "exp-desc-rt1-3": "Matching against the customer master database using INSEE SIRENE data.",
+    "exp-date-rt2": "September - December 2023",
+    "exp-desc-rt2-1": "Management of web pages across 35 international market websites (daily exchanges in English).",
+    "exp-desc-rt2-2": "Contribution to UI updates and SEO optimization.",
+    "exp-desc-rt2-3": "Continuous UX improvements across market websites.",
     "proj-title": "Projects",
+    "proj-puply-short": "Co-founder & lead developer: software architecture, mobile app and web platform.",
+    "proj-car-title": "Car Value Prediction AI · 2026",
+    "proj-car-short": "AI model estimating vehicle depreciation with 97% accuracy (Keras & Pyplot).",
+    "proj-inspire-short": "Co-founder of a marketplace connecting speakers with companies and schools.",
     "edu-title": "Education",
+    "edu-epitech-desc": "Master's Degree in Computer Science (Bac +5) - AI, Data & Cybersecurity",
+    "edu-mcgill-desc": "Certificate in Management obtained - Project & team management (taught in English)",
     "tech-title": "Stack & Tools",
     "contact-title": "Let's work together!",
-    "internship-title-rt1": "Digital Marketing Internship",
+    "internship-title-rt1": "Webmaster Internship",
     "internship-title-rt2": "Data / AI Internship",
     "exp-date-epitech": "Since September 2022",
     "exp-date-sport": "Since September 2022",
